@@ -16,35 +16,33 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.kartik.task.stockdemo.presentation.HoldingUIState
 import com.kartik.task.stockdemo.presentation.viewmodel.HoldingViewModel
 
 
 @Composable
-fun TotalPnLView(viewModel: HoldingViewModel) {
-
-    val summary = viewModel.summary
-    val isExpanded = viewModel.isSummaryExpanded
-    val totalPnL = viewModel.totalPnL
+fun TotalPnLView(userHoldingState: HoldingUIState.Success, onToggle: () -> Unit) {
 
     val rotation by animateFloatAsState(
-        targetValue = if (isExpanded) 180f else 0f,
+        targetValue = if (userHoldingState.isSummaryExpanded) 180f else 0f,
         animationSpec = tween(durationMillis = 300)
     )
 
     Card(
         modifier = Modifier
-            .clickable { viewModel.toggleSummary() }
+            .clickable { onToggle() }
             .animateContentSize(),
         colors = CardDefaults.cardColors(Color(0xFFF5F5F5)),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-            if (isExpanded) {
+            if (userHoldingState.isSummaryExpanded) {
                 Spacer(modifier = Modifier.height(10.dp))
 
                 ItemRow(
                     title = "Current Value*",
-                    value = "₹ ${"%.2f".format(summary.currentValue)}",
+                    value = "₹ ${"%.2f".format(userHoldingState.summary.currentValue)}",
                     titleColor = Color.DarkGray,
                     valueColor = Color.DarkGray
                 )
@@ -53,7 +51,7 @@ fun TotalPnLView(viewModel: HoldingViewModel) {
 
                 ItemRow(
                     title = "Total Investment*",
-                    value = "₹ ${"%.2f".format(summary.totalInvestment)}",
+                    value = "₹ ${"%.2f".format(userHoldingState.summary.totalInvestment)}",
                     titleColor = Color.DarkGray,
                     valueColor = Color.DarkGray
                 )
@@ -62,9 +60,9 @@ fun TotalPnLView(viewModel: HoldingViewModel) {
 
                 ItemRow(
                     title = "Today's Profit & Loss*",
-                    value = "₹ ${"%.2f".format(summary.todayPNL)}",
+                    value = "₹ ${"%.2f".format(userHoldingState.summary.todayPNL)}",
                     titleColor = Color.DarkGray,
-                    valueColor = if (summary.todayPNL >= 0) Color(0xFF4CAF50) else Color.Red
+                    valueColor = if (userHoldingState.summary.todayPNL >= 0) Color(0xFF4CAF50) else Color.Red
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -101,8 +99,8 @@ fun TotalPnLView(viewModel: HoldingViewModel) {
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Normal,
                     fontSize = 14.sp,
-                    color = if (summary.totalPNL >= 0) Color(0xFF4CAF50) else Color.Red,
-                    text = totalPnL
+                    color = if (userHoldingState.summary.totalPNL >= 0) Color(0xFF4CAF50) else Color.Red,
+                    text = userHoldingState.totalPnL
                 )
             }
         }

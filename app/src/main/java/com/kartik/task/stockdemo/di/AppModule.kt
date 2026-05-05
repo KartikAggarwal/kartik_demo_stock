@@ -7,9 +7,12 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import com.kartik.task.stockdemo.data.api.HoldingApiService
 import com.kartik.task.stockdemo.data.database.AppDatabase
 import com.kartik.task.stockdemo.data.database.UserHoldingDao
+import com.kartik.task.stockdemo.data.datasource.LocalDataSource
 import com.kartik.task.stockdemo.data.repository.HoldingRepoImpl
+import com.kartik.task.stockdemo.domain.repo.HoldingRepository
 import com.kartik.task.stockdemo.domain.usecases.HoldingUseCase
 import com.kartik.task.stockdemo.presentation.network.NetworkConnectivityObserver
+import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -63,20 +66,6 @@ object AppModule {
     fun provideCurrencyDao(db: AppDatabase): UserHoldingDao =
         db.userHoldingDao()
 
-
-    @Provides
-    fun provideRepository(
-        api: HoldingApiService,
-        dao: UserHoldingDao
-    ): HoldingRepoImpl =
-        HoldingRepoImpl(api, dao)
-
-    @Provides
-    fun provideUseCase(
-        repo: HoldingRepoImpl
-    ): HoldingUseCase =
-        HoldingUseCase(repo)
-
     @Provides
     @Singleton
     fun provideNetworkConnectivityObserver(
@@ -84,4 +73,15 @@ object AppModule {
     ): NetworkConnectivityObserver {
         return NetworkConnectivityObserver(context)
     }
+}
+
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+    @Binds
+    @Singleton
+    abstract fun bindHoldingRepository(
+        impl: HoldingRepoImpl
+    ): HoldingRepository
 }

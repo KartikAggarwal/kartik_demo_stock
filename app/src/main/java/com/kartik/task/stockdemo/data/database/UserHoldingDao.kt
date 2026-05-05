@@ -9,7 +9,7 @@ import androidx.room.Query
 @Dao
 interface UserHoldingDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertAll(rates: List<UserHoldingEntity>)
+    suspend fun insertHolding(rates: List<UserHoldingEntity>)
 
     @Delete
     suspend fun deleteHoldings(rates: List<UserHoldingEntity>)

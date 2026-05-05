@@ -3,10 +3,11 @@ package com.kartik.task.stockdemo.domain.usecases
 import com.kartik.task.stockdemo.data.database.UserHoldingEntity
 import com.kartik.task.stockdemo.data.repository.HoldingRepoImpl
 import com.kartik.task.stockdemo.domain.model.UserHoldingModel
+import com.kartik.task.stockdemo.domain.repo.HoldingRepository
 import javax.inject.Inject
 
 class HoldingUseCase @Inject constructor(
-    private val repository: HoldingRepoImpl
+    private val repository: HoldingRepository
 ) {
     suspend fun getHoldingsRemote(): List<UserHoldingModel> {
         repository.getHoldingsApi()
