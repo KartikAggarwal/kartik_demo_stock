@@ -1,9 +1,7 @@
 package com.kartik.task.stockdemo.presentation.viewmodel
 
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.kartik.task.stockdemo.domain.model.UserHoldingModel
 import com.kartik.task.stockdemo.domain.usecases.HoldingUseCase
 import com.kartik.task.stockdemo.presentation.HoldingUIState
 import com.kartik.task.stockdemo.presentation.model.PortfolioSummary
@@ -12,6 +10,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -23,7 +22,7 @@ class HoldingViewModel @Inject constructor(
     private val networkObserver: NetworkConnectivityObserver
 ) : ViewModel() {
     private val _userHoldings = MutableStateFlow<HoldingUIState>(HoldingUIState.Loading)
-    val userHoldings: StateFlow<HoldingUIState> = _userHoldings
+    val userHoldings: StateFlow<HoldingUIState> = _userHoldings.asStateFlow()
     val isNetworkConnected: StateFlow<Boolean> = networkObserver.isConnected
 
     init {

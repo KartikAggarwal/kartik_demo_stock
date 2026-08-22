@@ -1,7 +1,5 @@
 package com.kartik.task.stockdemo.data.repository
 
-import com.kartik.task.stockdemo.data.api.HoldingApiService
-import com.kartik.task.stockdemo.data.database.UserHoldingDao
 import com.kartik.task.stockdemo.data.database.UserHoldingEntity
 import com.kartik.task.stockdemo.data.datasource.LocalDataSource
 import com.kartik.task.stockdemo.data.datasource.RemoteDataSource
